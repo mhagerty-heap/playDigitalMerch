@@ -920,11 +920,10 @@
                                                 console.log("no @ in email address");
                                             } else {
                                                 //replace with Identify call
-                                                console.log("@ in email address, CSQ identify call made");
+                                                console.log("@ in email address, Heap Identify Call made");
                                                 if (emailAddress != '') {
-                                                    window._uxa = window._uxa || [];
-                                                    _uxa.push(['identify', emailAddress]);
-                                                    _uxa.push(['trackEvent', { name: 'Whitepaper One Downloaded', properties: {} }]);
+                                                    heap.identify(emailAddress);
+                                                    heap.addUserProperties({ "WhitepaperOne": "Downloaded" });
                                                     thankYouDiv = document.getElementById("thankYouMessage");
                                                     thankYouDiv.removeAttribute("hidden");
                                                 }
